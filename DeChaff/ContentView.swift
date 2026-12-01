@@ -9,6 +9,7 @@ struct ContentView: View {
     @StateObject var model = ProcessingModel()
     @EnvironmentObject var ytManager: YtDlpManager
     @StateObject var youtube = YouTubeViewModel()
+    @StateObject var socialClips = SocialClipsModel()
     @State var currentStep = 0
     @State var isTargeted = false
     @State var isArtworkTargeted = false
@@ -486,6 +487,12 @@ struct ContentView: View {
                         }
                     }
                     .padding(.horizontal, 36)
+                }
+
+                if socialClips.enabled {
+                    Divider().padding(.horizontal, 36)
+                    SocialClipsSection(clips: socialClips, model: model)
+                        .padding(.horizontal, 36)
                 }
             }
             .padding(.bottom, 28)

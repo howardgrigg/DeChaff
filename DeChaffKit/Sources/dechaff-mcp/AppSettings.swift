@@ -97,6 +97,7 @@ struct AppSettings {
                 "attack_seconds": .number(compressorAttack), "release_seconds": .number(compressorRelease),
                 "makeup_gain_db": .number(compressorMakeupGain),
             ],
+            "social_clips": DeChaffTools.socialClipsJSON,
             "tools": [
                 "lame": JSONValue(lamePath),
                 "yt_dlp": JSONValue(YtDlpPaths.installedBinary?.path),

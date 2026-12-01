@@ -176,14 +176,44 @@ public struct YtDlpClient: Sendable {
     /// Downloads a URL's audio into the temp directory as `dechaff-yt-<uuid>.<ext>`.
     /// `onStart` receives the running process so callers can terminate it to cancel;
     /// `onLine` receives each line of yt-dlp output (see `parseProgress`).
+    /// The video's URL is remembered against the file, so social clips can fetch the picture later.
     public func downloadAudio(
         url videoURL: String,
         onStart: @escaping @Sendable (Process) async -> Void = { _ in },
         onLine:  @escaping @Sendable (String) async -> Void = { _ in }
     ) async throws -> URL {
+        let file = try await download(url: videoURL, selection: ["-x", "-f", "bestaudio[ext=m4a]/bestaudio/best"],
+                                      prefix: youTubeDownloadPrefix, onStart: onStart, onLine: onLine)
+        SourceVideoIndex.record(audio: file, webURL: videoURL)
+        return file
+    }
+
+    /// Downloads a URL's picture only (no sound), up to 1080p, preferring H.264 in MP4 so
+    /// AVFoundation can read it, into the temp directory as `dechaff-yt-video-<uuid>.<ext>`.
+    public func downloadVideo(
+        url videoURL: String,
+        onStart: @escaping @Sendable (Process) async -> Void = { _ in },
+        onLine:  @escaping @Sendable (String) async -> Void = { _ in }
+    ) async throws -> URL {
+        // Plain HTTPS (DASH) formats first: YouTube's HLS copies of a livestream are
+        // several times larger for the same picture.
+        let format = "bestvideo[height<=1080][vcodec^=avc1][ext=mp4][protocol^=http]"
+            + "/bestvideo[height<=1080][vcodec^=avc1][ext=mp4]/bestvideo[height<=1080][ext=mp4]"
+            + "/best[height<=1080][ext=mp4]/bestvideo[height<=1080]/best"
+        return try await download(url: videoURL, selection: ["-f", format],
+                                  prefix: youTubeDownloadPrefix + "video-", onStart: onStart, onLine: onLine)
+    }
+
+    private func download(
+        url videoURL: String,
+        selection: [String],
+        prefix: String,
+        onStart: @escaping @Sendable (Process) async -> Void,
+        onLine:  @escaping @Sendable (String) async -> Void
+    ) async throws -> URL {
         let uuid = UUID().uuidString
         let tempDir = URL(fileURLWithPath: NSTemporaryDirectory())
-        let outputTemplate = tempDir.appendingPathComponent("\(youTubeDownloadPrefix)\(uuid).%(ext)s").path
+        let outputTemplate = tempDir.appendingPathComponent("\(prefix)\(uuid).%(ext)s").path
 
         // Wrap yt-dlp in /usr/bin/script which allocates a PTY and runs the command
         // inside it. This makes Python think it's writing to a terminal, bypassing
@@ -194,8 +224,7 @@ public struct YtDlpClient: Sendable {
         var args: [String] = [
             "-q", "/dev/null",      // quiet mode, discard transcript file
             binary.path,            // yt-dlp binary
-            "-x",
-            "-f", "bestaudio[ext=m4a]/bestaudio/best",
+        ] + selection + [
             "--no-playlist",
             "--no-warnings",
             "--fragment-retries", "10",
@@ -274,7 +303,7 @@ public struct YtDlpClient: Sendable {
 
         // Locate the output file (extension determined by yt-dlp)
         let files = (try? FileManager.default.contentsOfDirectory(at: tempDir, includingPropertiesForKeys: nil)) ?? []
-        guard let outputURL = files.first(where: { $0.lastPathComponent.hasPrefix("\(youTubeDownloadPrefix)\(uuid)") }) else {
+        guard let outputURL = files.first(where: { $0.lastPathComponent.hasPrefix("\(prefix)\(uuid)") && !$0.lastPathComponent.hasSuffix(".part") }) else {
             throw YtDlpError.processFailed("Download completed but output file not found")
         }
         return outputURL

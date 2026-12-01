@@ -4,7 +4,7 @@ The processing side of DeChaff, as a Swift package with no UI. The macOS app and
 
 | Product | What it is |
 |---|---|
-| `DeChaffCore` | Library: the audio pipeline (voice isolation, compression, levelling, loudness, silence shortening, MP3 encoding, ID3 tags and chapters), on-device transcription, cut-point refinement, and the yt-dlp client |
+| `DeChaffCore` | Library: the audio pipeline (voice isolation, compression, levelling, loudness, silence shortening, MP3 encoding, ID3 tags and chapters), on-device transcription, cut-point refinement, social clip rendering, and the yt-dlp client |
 | `dechaff-mcp` | A [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI assistants such as Claude Desktop or Claude Code access to DeChaff |
 
 ```
@@ -73,6 +73,7 @@ Point Claude at it with **Settings → MCP → Advanced → Choose…**. A serve
 | `open_in_dechaff` / `get_dechaff_plan` | Hands the episode to the app for adjusting by hand, and reads the user's changes back |
 | `process_sermon` | Trims, cuts, cleans, encodes, tags and adds chapters, producing the episode (or exactly the app's plan, with `from_plan`) |
 | `read_tags` / `write_tags` | Checks or fixes a finished MP3's tags and chapters without re-encoding |
+| `make_social_clips` | Optional last step: renders portrait social-media clips (1080×1920 MP4, subtitled, in the church's template from Settings → Social Clips) from passages the assistant picks |
 | `list_episodes` | Recent finished episodes with their tags and chapters, to match last week's style |
 | `reveal_in_finder` | Shows a file in Finder |
 | `update_settings` | Changes DeChaff's saved settings, including the church's instructions and default artwork |

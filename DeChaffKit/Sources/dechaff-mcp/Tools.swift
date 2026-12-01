@@ -12,7 +12,7 @@ struct DeChaffTools: Sendable {
     var all: [MCPTool] {
         [getSettings, getArtwork, listChannelVideos, downloadAudio, analyzeAudio, transcribe, getTranscript,
          searchTranscript, refineCuts, previewCut, openInDeChaff, getDeChaffPlan, processSermon, readTags,
-         writeTags, listEpisodes, revealInFinder, updateSettings, updateYtDlp, getJob, cancelJob]
+         writeTags, makeSocialClips, listEpisodes, revealInFinder, updateSettings, updateYtDlp, getJob, cancelJob]
     }
 
     private static let readOnly: JSONValue = ["readOnlyHint": true, "openWorldHint": false]
@@ -1110,7 +1110,7 @@ struct DeChaffTools: Sendable {
         return jpeg
     }
 
-    private func requireTranscript(_ url: URL) async throws -> [TranscriptWord] {
+    func requireTranscript(_ url: URL) async throws -> [TranscriptWord] {
         guard let words = await transcripts.words(for: url) else {
             throw ToolError("No transcript for \(url.lastPathComponent) yet — run transcribe first.")
         }

@@ -1,5 +1,6 @@
 import SwiftUI
 import FoundationModels
+import UniformTypeIdentifiers
 import DeChaffCore
 
 struct SettingsView: View {
@@ -21,6 +22,9 @@ struct SettingsView: View {
             TemplatesSettingsView()
                 .tabItem { Label("Templates", systemImage: "doc.text") }
                 .tag(3)
+            SocialClipsSettingsView()
+                .tabItem { Label("Social Clips", systemImage: "film.stack") }
+                .tag(5)
             MCPSettingsView()
                 .tabItem { Label("MCP", systemImage: "point.3.connected.trianglepath.dotted") }
                 .tag(4)
@@ -693,6 +697,121 @@ struct TemplatesSettingsView: View {
             }
             .padding(24)
         }
+    }
+}
+
+// MARK: - Social Clips tab
+
+struct SocialClipsSettingsView: View {
+    @AppStorage("dechaff.clips.enabled") private var enabled = false
+    @AppStorage("dechaff.clips.count") private var count = 10
+    /// Bumped after a file changes so the rows re-read the template folder.
+    @State private var revision = 0
+    @State private var installError: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                settingsGroup("Social Clips") {
+                    HStack(alignment: .center, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Offer to make social clips").font(.subheadline)
+                            Text("After an episode is processed, Claude picks short moments from the sermon and DeChaff makes each a portrait video with subtitles.")
+                                .font(.caption).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer()
+                        Toggle("Offer to make social clips", isOn: $enabled).toggleStyle(.switch).labelsHidden()
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                    Divider().padding(.leading, 16)
+                    HStack {
+                        Text("Clips to suggest").font(.subheadline)
+                        Spacer()
+                        Stepper("\(count)", value: $count, in: 1...20)
+                            .accessibilityLabel("Clips to suggest")
+                            .accessibilityValue("\(count)")
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                }
+
+                settingsGroup("Template") {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("Your church's branding for every clip. The speaker fills the top right, subtitles sit in a coloured box below, the frame goes over the top and the outro plays over the end. Choosing Claude's picks needs an API key from the AI Assistant tab.")
+                            .font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.horizontal, 16).padding(.vertical, 10)
+                        Divider().padding(.leading, 16)
+                        assetRow(.frame, help: "1080×1920 PNG, transparent where the video and subtitles show through",
+                                 types: [.png, .image])
+                        Divider().padding(.leading, 16)
+                        assetRow(.outro, help: "1080×1920 video with transparency (e.g. ProRes 4444), starting 3 s before the speech ends",
+                                 types: [.movie, .quickTimeMovie, .mpeg4Movie])
+                        Divider().padding(.leading, 16)
+                        assetRow(.font, help: "TrueType or OpenType font for the subtitles",
+                                 types: [.font])
+                    }
+                    .id(revision)
+                }
+                if let installError {
+                    Text(installError).font(.caption).foregroundStyle(.red)
+                }
+
+                settingsGroup("Colours") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Claude gives each clip the mood that fits it, and the mood sets the subtitle colours.")
+                            .font(.caption).foregroundStyle(.secondary)
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 6)], alignment: .leading, spacing: 6) {
+                            ForEach(ClipMood.defaults) { mood in
+                                HStack(spacing: 6) {
+                                    Image(nsImage: MoodSwatch.image(mood))
+                                    Text(mood.name.capitalized).font(.caption2).foregroundStyle(.secondary)
+                                        .lineLimit(1)
+                                }
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                }
+            }
+            .padding(24)
+        }
+    }
+
+    private func assetRow(_ asset: ClipTemplate.Asset, help: String, types: [UTType]) -> some View {
+        let file = ClipTemplate.installedFile(asset)
+        return HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(asset.title).font(.subheadline)
+                Text(file == nil ? help : "Set").font(.caption)
+                    .foregroundStyle(file == nil ? Color.secondary : Color.green)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer()
+            if file != nil {
+                Button("Remove") {
+                    try? ClipTemplate.remove(asset); revision += 1
+                }
+                .buttonStyle(.bordered).controlSize(.small)
+            }
+            Button(file == nil ? "Choose…" : "Replace…") { choose(asset, types: types) }
+                .buttonStyle(.bordered).controlSize(.small)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+    }
+
+    private func choose(_ asset: ClipTemplate.Asset, types: [UTType]) {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = types
+        panel.message = "Choose the \(asset.title.lowercased()) for social clips"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try ClipTemplate.install(asset, from: url)
+            installError = nil
+        } catch {
+            installError = error.localizedDescription
+        }
+        revision += 1
     }
 }
 

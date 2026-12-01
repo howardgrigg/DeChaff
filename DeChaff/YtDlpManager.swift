@@ -35,7 +35,10 @@ class YtDlpManager: ObservableObject {
         // Keep the recording the shared episode plan points at — the MCP server may
         // still be working on it after the app quits.
         let planSource = EpisodePlanFile.load()?.sourcePath
-        for file in files where file.lastPathComponent.hasPrefix("dechaff-yt-") && file.path != planSource {
+        // …and the service video fetched for its social clips.
+        let planVideo = planSource.flatMap { SourceVideoIndex.videoFile(for: URL(fileURLWithPath: $0))?.path }
+        for file in files where file.lastPathComponent.hasPrefix("dechaff-yt-")
+            && file.path != planSource && file.path != planVideo {
             try? FileManager.default.removeItem(at: file)
         }
     }

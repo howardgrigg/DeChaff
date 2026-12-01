@@ -28,6 +28,9 @@
 		DC00000000000000000000F6 /* WaveformTileCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC00000000000000000000F5 /* WaveformTileCache.swift */; };
 		DC000000000000000000010E /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC000000000000000000010D /* KeychainHelper.swift */; };
 		DC0000000000000000000110 /* ClaudeAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC000000000000000000010F /* ClaudeAPIClient.swift */; };
+		DC0000000000000000000405 /* ClipPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000404 /* ClipPickerSheet.swift */; };
+		DC0000000000000000000403 /* SocialClipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000402 /* SocialClipsView.swift */; };
+		DC0000000000000000000401 /* SocialClipsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000400 /* SocialClipsModel.swift */; };
 		DC0000000000000000000112 /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000111 /* AppCommands.swift */; };
 		DC0000000000000000000114 /* ProcessingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000113 /* ProcessingModel.swift */; };
 		DC0000000000000000000118 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000117 /* WaveformView.swift */; };
@@ -102,6 +105,9 @@
 		DC00000000000000000000F5 /* WaveformTileCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformTileCache.swift; sourceTree = "<group>"; };
 		DC000000000000000000010D /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		DC000000000000000000010F /* ClaudeAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPIClient.swift; sourceTree = "<group>"; };
+		DC0000000000000000000404 /* ClipPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipPickerSheet.swift; sourceTree = "<group>"; };
+		DC0000000000000000000402 /* SocialClipsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialClipsView.swift; sourceTree = "<group>"; };
+		DC0000000000000000000400 /* SocialClipsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialClipsModel.swift; sourceTree = "<group>"; };
 		DC0000000000000000000111 /* AppCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCommands.swift; sourceTree = "<group>"; };
 		DC0000000000000000000113 /* ProcessingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessingModel.swift; sourceTree = "<group>"; };
 		DC0000000000000000000117 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
@@ -198,6 +204,9 @@
 				DC00000000000000000000F3 /* SermonMetadataExtractor.swift */,
 				DC000000000000000000010D /* KeychainHelper.swift */,
 				DC000000000000000000010F /* ClaudeAPIClient.swift */,
+				DC0000000000000000000404 /* ClipPickerSheet.swift */,
+				DC0000000000000000000402 /* SocialClipsView.swift */,
+				DC0000000000000000000400 /* SocialClipsModel.swift */,
 				DC0000000000000000000111 /* AppCommands.swift */,
 				DC0000000000000000000113 /* ProcessingModel.swift */,
 				DC0000000000000000000117 /* WaveformView.swift */,
@@ -400,6 +409,9 @@
 				DC00000000000000000000F4 /* SermonMetadataExtractor.swift in Sources */,
 				DC000000000000000000010E /* KeychainHelper.swift in Sources */,
 				DC0000000000000000000110 /* ClaudeAPIClient.swift in Sources */,
+				DC0000000000000000000405 /* ClipPickerSheet.swift in Sources */,
+				DC0000000000000000000403 /* SocialClipsView.swift in Sources */,
+				DC0000000000000000000401 /* SocialClipsModel.swift in Sources */,
 				DC0000000000000000000112 /* AppCommands.swift in Sources */,
 				DC0000000000000000000114 /* ProcessingModel.swift in Sources */,
 				DC0000000000000000000118 /* WaveformView.swift in Sources */,

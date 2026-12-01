@@ -423,19 +423,23 @@ struct TranscriptTrimView: View {
 
 /// One sentence rendered as a wrapping row of word chips.
 /// Extracted so LazyVStack can instantiate only the visible rows.
-private struct SentenceRow: View {
+/// Also used by the social clip picker.
+struct SentenceRow: View {
     let words: [TranscriptWord]
     let indices: [Int]
     let startIdx: Int
     let endIdx: Int
     let cutIndices: Set<Int>
+    /// Words already in another social clip, tinted so it's clear what's taken.
+    var takenIndices: Set<Int> = []
     let onTap: (Int) -> Void
 
     var body: some View {
         WordFlowLayout(spacing: 2) {
             ForEach(indices, id: \.self) { idx in
                 WordChip(text: words[idx].text, state: chipState(idx),
-                         isCut: cutIndices.contains(idx), onTap: { onTap(idx) })
+                         isCut: cutIndices.contains(idx), isTaken: takenIndices.contains(idx),
+                         onTap: { onTap(idx) })
             }
         }
     }
@@ -453,12 +457,13 @@ private struct SentenceRow: View {
 
 // MARK: - WordChip
 
-private enum WordChipState { case none, start, inRange, end }
+enum WordChipState { case none, start, inRange, end }
 
-private struct WordChip: View {
+struct WordChip: View {
     let text: String
     let state: WordChipState
     let isCut: Bool
+    var isTaken = false
     let onTap: () -> Void
 
     var body: some View {
@@ -488,12 +493,13 @@ private struct WordChip: View {
         case .none:    break
         }
         if isCut { parts.append("cut") }
+        if isTaken { parts.append("in another clip") }
         return parts.joined(separator: ", ")
     }
 
     private var bgColor: Color {
         switch state {
-        case .none:    return .clear
+        case .none:    return isTaken ? Color.accentColor.opacity(0.12) : .clear
         case .inRange: return Color.orange.opacity(0.15)
         case .start:   return Color.orange.opacity(0.45)
         case .end:     return Color.orange.opacity(0.45)
@@ -504,7 +510,7 @@ private struct WordChip: View {
 // MARK: - WordFlowLayout
 
 /// Left-to-right wrapping layout (CSS flex-wrap equivalent).
-private struct WordFlowLayout: Layout {
+struct WordFlowLayout: Layout {
     var spacing: CGFloat = 2
 
     struct CacheData { var sizes: [CGSize] }
