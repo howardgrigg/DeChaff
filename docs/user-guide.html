@@ -266,6 +266,7 @@
     <a href="#chapters"><span class="toc-num">4</span> Chapters</a>
     <a href="#output"><span class="toc-num">5</span> Output</a>
     <a href="#after">After processing</a>
+    <a href="#clips">Social clips</a>
     <a href="#claude">Use with Claude</a>
     <a href="#keyboard">Keyboard shortcuts</a>
     <a href="#settings">Settings</a>
@@ -529,6 +530,56 @@
   </div>
 </section>
 
+<!-- SOCIAL CLIPS -->
+<section id="clips" class="guide-section">
+  <div class="guide-inner">
+    <span class="section-label">Optional extra step</span>
+    <h2 class="section-title">Social clips</h2>
+    <p class="section-sub">Turn the sermon's best moments into short portrait videos (1080×1920 MP4) for Instagram Reels, TikTok, YouTube Shorts and Facebook. Turn it on in <strong>Settings → Social Clips</strong>; a <strong>Social Clips</strong> section then appears on the done screen.</p>
+
+    <div class="method-cards">
+      <div class="method-card">
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10l-5 3.9L16.5 20 12 16.6 7.5 20 9 13.9 4 10l6.1-1.2z"/></svg>
+          1. Choose
+        </h3>
+        <p>Click <strong>Choose Clips</strong> and Claude suggests 10 short passages, each with a theme and colours. Or click <strong>Add Your Own…</strong> and pick a passage from the transcript. You can do both.</p>
+      </div>
+      <div class="method-card">
+        <h3>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          2. Review
+        </h3>
+        <p>Untick clips you don't want, rename them, change their colours and press ▶ to listen. The <strong>⋯</strong> menu changes a clip's start and end or removes it.</p>
+      </div>
+      <div class="method-card">
+        <h3>
+          <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+          3. Make
+        </h3>
+        <p>Click <strong>Make Clips</strong>. They're saved as numbered MP4s in a <em>“– Social Clips”</em> folder beside the episode.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Picking your own clips</h3>
+      <p class="prose">The picker shows the sermon as you trimmed it, one sentence per line. Tap the first word of the passage, then the last. The length updates as you go and turns orange outside 15–60 seconds, which is what works best on social media. Words already in another clip are tinted. Press <strong>Listen</strong> to hear it, give it a theme (or leave it blank to use its first few words), choose colours, and click <strong>Add Clip</strong>. A clip can't run across a section you cut out in the Trim step.</p>
+      <p class="prose" style="margin-top: 10px;"><strong>Choose Again</strong> asks Claude for a fresh set but keeps the clips you added yourself. Picking your own clips doesn't need a Claude API key; Claude's suggestions use the key from <strong>Settings → AI Assistant</strong>.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>What's in a clip</h3>
+      <p class="prose">The speaker, cropped to portrait, fills the top right. Your frame overlay goes over the whole picture, and the subtitles sit in a coloured box across the bottom half, a few words at a time, following the speech. Your outro starts three seconds before the speech ends, and the picture holds for two seconds afterwards. The audio gets the same voice isolation, compression, levelling and loudness as the episode.</p>
+      <p class="prose" style="margin-top: 10px;">The picture comes from the YouTube video the recording was downloaded from. DeChaff downloads it in the background (about 1 GB for a full service at 1080p) while you choose clips. If you loaded a video file, it's used directly. If DeChaff can't tell which video goes with the recording, click <strong>Choose Video…</strong>.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>With Claude</h3>
+      <p class="prose">Through the MCP server, ask Claude to <em>“make social clips from this sermon”</em> after the episode is processed. It picks passages from the transcript, shows you, then makes them.</p>
+    </div>
+  </div>
+</section>
+
 <!-- USE WITH CLAUDE -->
 <section id="claude" class="guide-section">
   <div class="guide-inner">
@@ -666,6 +717,21 @@
           <tr><td>Claude API key</td><td>Stored securely in the macOS Keychain. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</td></tr>
           <tr><td>Claude model</td><td>Choose from known models or enter a custom model ID. Defaults to Claude Opus 5.5.</td></tr>
           <tr><td>Prompt template</td><td>Customise the instructions sent to Claude. Use <code>{title}</code>, <code>{preacher}</code>, <code>{series}</code>, <code>{reading}</code> as placeholders.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <h3>Social Clips</h3>
+      <table class="option-table">
+        <thead><tr><th>Setting</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Offer to make social clips</td><td>Shows the Social Clips section on the done screen. Off by default.</td></tr>
+          <tr><td>Clips to suggest</td><td>How many clips Claude suggests (default 10).</td></tr>
+          <tr><td>Frame overlay</td><td>A 1080×1920 PNG drawn over every clip, transparent where the video and subtitles show through. Put your logo here.</td></tr>
+          <tr><td>Outro animation</td><td>A 1080×1920 video with transparency (for example ProRes 4444) that plays over the end of each clip.</td></tr>
+          <tr><td>Caption font</td><td>A TrueType or OpenType font for the subtitles. Without one, the system's bold font is used.</td></tr>
+          <tr><td>Colours</td><td>The 35 colour pairings for the subtitles and the box behind them. Claude chooses one to suit each clip; you can change it.</td></tr>
         </tbody>
       </table>
     </div>

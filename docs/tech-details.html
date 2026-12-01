@@ -323,6 +323,7 @@
     <a href="#yt-dlp">YouTube downloads</a>
     <a href="#transcription">Transcription</a>
     <a href="#ai-assistant">AI Assistant</a>
+    <a href="#social-clips">Social clips</a>
     <a href="#mcp">MCP server</a>
   </div>
 </div>
@@ -1328,6 +1329,79 @@ Bible Reading: {reading}</span></code></pre>
 </section>
 
 
+<!-- ── SOCIAL CLIPS ───────────────────────────────────────────────── -->
+<section id="social-clips" class="tech-section">
+  <div class="tech-inner">
+    <span class="section-label">Social clips</span>
+    <h2 class="section-title">Portrait clips, rendered on the Mac</h2>
+    <p class="section-sub">
+      Social clips are rendered natively with AVFoundation and Core Graphics: no ffmpeg filter graphs
+      and no second transcription pass.
+    </p>
+
+    <div class="subsection" style="margin-top:0;">
+      <h3>Choosing passages</h3>
+      <p class="prose">
+        The kept sermon (trim minus cut sections) is split into sentences at sentence-ending punctuation,
+        pauses over 1.2 s and the edges of cut sections. Claude sees them numbered, with start times and
+        lengths, and replies in JSON with sentence ranges, a theme and one of 35 named moods. DeChaff
+        drops any choice that overlaps another, crosses a cut or names a sentence that doesn't exist.
+        Clips the user picks by hand use word indexes instead. Either way, both ends are moved into the
+        silence around the words by the same cut-point refiner as the episode's trim.
+      </p>
+    </div>
+
+    <div class="subsection">
+      <h3>Audio</h3>
+      <p class="prose">
+        Each clip's span of the source recording runs through the episode's own chain: voice isolation,
+        compression, slow levelling and loudness normalisation to −16 LUFS. Silence shortening is
+        skipped so the audio stays in step with the picture.
+      </p>
+    </div>
+
+    <div class="subsection">
+      <h3>Video</h3>
+      <p class="prose">
+        yt-dlp fetches the service's picture only (no sound), up to 1080p, preferring H.264 over plain
+        HTTPS so AVFoundation can read it. DeChaff remembers which YouTube URL each downloaded recording
+        came from, so this works however the episode was loaded.
+      </p>
+    </div>
+
+    <div class="subsection">
+      <h3>Compositing</h3>
+      <p class="prose">
+        Every frame is drawn at 30 fps into a 1080×1920 pixel buffer, in this order:
+      </p>
+      <ol class="prose" style="margin:10px 0 0 20px;">
+        <li>the speaker, centre-cropped to 9:16 and scaled into the top-right quarter;</li>
+        <li>the mood's colour across the bottom half;</li>
+        <li>the frame overlay PNG;</li>
+        <li>the subtitles, set with Core Text;</li>
+        <li>the outro (ProRes 4444 with alpha), starting 3 s before the speech ends.</li>
+      </ol>
+      <p class="prose" style="margin-top:12px;">
+        After the last word the picture holds for 2 s under the outro's final frame. Writing uses
+        <code>AVAssetWriter</code> (H.264 High, AAC), feeding video and audio side by side. A 30-second
+        clip renders in a few seconds.
+      </p>
+    </div>
+
+    <div class="subsection">
+      <h3>Subtitles</h3>
+      <p class="prose">
+        Subtitles come straight from the transcript's word timings. Words are grouped into clauses at
+        sentence ends, commas and pauses. A clause too long for two lines or eight words is split into
+        the fewest even pieces that fit, so no subtitle holds a lone word. Each subtitle stays up until
+        the next one starts unless there's a real pause. Lines are balanced like libass's smart wrapping,
+        and font size and margins match the original ASS style.
+      </p>
+    </div>
+  </div>
+</section>
+
+
 <!-- ── MCP SERVER ─────────────────────────────────────────────────── -->
 <section id="mcp" class="tech-section">
   <div class="tech-inner">
@@ -1344,7 +1418,7 @@ Bible Reading: {reading}</span></code></pre>
       <p class="prose">
         All processing lives in <strong>DeChaffKit</strong>, a Swift package with no UI. Its
         <code>DeChaffCore</code> library holds the audio pipeline, transcription, cut-point refinement,
-        tagging and the yt-dlp client. The SwiftUI app and the MCP server are both thin layers over it,
+        tagging, social clip rendering and the yt-dlp client. The SwiftUI app and the MCP server are both thin layers over it,
         so an episode made by the assistant is processed exactly like one made by hand.
       </p>
       <pre><code>DeChaff.app (SwiftUI) ─┐
@@ -1369,6 +1443,7 @@ dechaff-mcp ───────────┘        ▲
           <tr><td><code>open_in_dechaff</code> / <code>get_dechaff_plan</code></td><td>Hands the episode to the app for adjusting by hand, and reads the changes back</td></tr>
           <tr><td><code>process_sermon</code></td><td>Trims, cleans, encodes, tags and adds chapters; checks the output length</td></tr>
           <tr><td><code>read_tags</code> / <code>write_tags</code></td><td>Checks or fixes a finished MP3's tags and chapters without re-encoding</td></tr>
+          <tr><td><code>make_social_clips</code></td><td>Renders portrait social clips from passages the assistant picks from the transcript</td></tr>
           <tr><td><code>list_episodes</code></td><td>Recent finished episodes, so the series spelling and chapter style match</td></tr>
           <tr><td><code>update_settings</code> / <code>update_yt_dlp</code> / <code>reveal_in_finder</code></td><td>Changes saved settings, fixes YouTube downloads, shows the finished file</td></tr>
           <tr><td><code>get_settings</code> / <code>get_artwork</code></td><td>The app's settings (including the church's instructions) and the saved cover art, as an image</td></tr>
