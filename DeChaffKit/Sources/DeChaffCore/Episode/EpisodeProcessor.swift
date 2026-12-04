@@ -1,4 +1,5 @@
 import Foundation
+import AVFoundation
 
 /// Everything needed to turn a source recording into a finished episode.
 public struct EpisodeRequest: Sendable {
@@ -10,14 +11,18 @@ public struct EpisodeRequest: Sendable {
     /// Chapter times on the source timeline (S). They are mapped through the trim and
     /// any excluded ranges, then through shortened silences, when the file is tagged.
     public var chapters: [Chapter]
+    /// The episode's details, saved with its timeline in `ProcessedEpisodeIndex` so it can
+    /// be published later. Nil for test renders, which aren't recorded.
+    public var sermon: SermonTags?
 
     public init(inputURL: URL, outputURL: URL, options: ProcessingOptions,
-                metadata: ID3Metadata, chapters: [Chapter]) {
+                metadata: ID3Metadata, chapters: [Chapter], sermon: SermonTags? = nil) {
         self.inputURL = inputURL
         self.outputURL = outputURL
         self.options = options
         self.metadata = metadata
         self.chapters = chapters
+        self.sermon = sermon
     }
 }
 
@@ -26,6 +31,8 @@ public struct EpisodeResult: Sendable {
     /// Chapters as written to the file — shifted to account for shortened silences.
     public let chapters: [Chapter]
     public let silenceSegments: [SilenceSegment]
+    /// Length of the finished file, measured from it.
+    public let durationSeconds: Double?
 }
 
 public enum EpisodeOutcome: Sendable {
@@ -87,8 +94,18 @@ public final class EpisodeProcessor: @unchecked Sendable {
             processor.writeTags(chapters: chapters, metadata: request.metadata, to: outputPath, logHandler: log)
         }
 
+        let duration = (try? AVAudioFile(forReading: request.outputURL)).map {
+            Double($0.length) / $0.fileFormat.sampleRate
+        }
+        if var tags = request.sermon {
+            tags.artwork = nil
+            ProcessedEpisodeIndex.record(ProcessedEpisode(
+                outputPath: request.outputURL.standardizedFileURL.path, sourcePath: request.inputURL.path,
+                kept: spans, silences: segments, chapters: chapters,
+                durationSeconds: duration ?? 0, tags: tags))
+        }
         return .finished(EpisodeResult(outputURL: request.outputURL, chapters: chapters,
-                                       silenceSegments: segments))
+                                       silenceSegments: segments, durationSeconds: duration))
     }
 
     /// Chapters either side of a cut can map to the same output time — a chapter

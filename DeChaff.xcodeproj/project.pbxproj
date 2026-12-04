@@ -28,17 +28,20 @@
 		DC00000000000000000000F6 /* WaveformTileCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC00000000000000000000F5 /* WaveformTileCache.swift */; };
 		DC000000000000000000010E /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC000000000000000000010D /* KeychainHelper.swift */; };
 		DC0000000000000000000110 /* ClaudeAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC000000000000000000010F /* ClaudeAPIClient.swift */; };
-		DC0000000000000000000405 /* ClipPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000404 /* ClipPickerSheet.swift */; };
-		DC0000000000000000000403 /* SocialClipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000402 /* SocialClipsView.swift */; };
-		DC0000000000000000000401 /* SocialClipsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000400 /* SocialClipsModel.swift */; };
 		DC0000000000000000000112 /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000111 /* AppCommands.swift */; };
 		DC0000000000000000000114 /* ProcessingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000113 /* ProcessingModel.swift */; };
 		DC0000000000000000000118 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000117 /* WaveformView.swift */; };
-		DC0000000000000000000201 /* DeChaffCore in Frameworks */ = {isa = PBXBuildFile; productRef = DC0000000000000000000202 /* DeChaffCore */; };
 		DC000000000000000000011A /* PlaybackState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000119 /* PlaybackState.swift */; };
+		DC0000000000000000000201 /* DeChaffCore in Frameworks */ = {isa = PBXBuildFile; productRef = DC0000000000000000000202 /* DeChaffCore */; };
 		DC0000000000000000000306 /* DeChaffCore in Frameworks */ = {isa = PBXBuildFile; productRef = DC0000000000000000000308 /* DeChaffCore */; };
 		DC0000000000000000000307 /* MCPServer in Frameworks */ = {isa = PBXBuildFile; productRef = DC0000000000000000000309 /* MCPServer */; };
 		DC0000000000000000000310 /* dechaff-mcp in Embed MCP Server */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000301 /* dechaff-mcp */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		DC0000000000000000000401 /* SocialClipsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000400 /* SocialClipsModel.swift */; };
+		DC0000000000000000000403 /* SocialClipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000402 /* SocialClipsView.swift */; };
+		DC0000000000000000000405 /* ClipPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000404 /* ClipPickerSheet.swift */; };
+		DC0000000000000000000407 /* LampstandModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000406 /* LampstandModel.swift */; };
+		DC0000000000000000000409 /* LampstandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000408 /* LampstandView.swift */; };
+		DC000000000000000000040B /* DescriptionSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC000000000000000000040A /* DescriptionSection.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -105,14 +108,17 @@
 		DC00000000000000000000F5 /* WaveformTileCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformTileCache.swift; sourceTree = "<group>"; };
 		DC000000000000000000010D /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		DC000000000000000000010F /* ClaudeAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPIClient.swift; sourceTree = "<group>"; };
-		DC0000000000000000000404 /* ClipPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipPickerSheet.swift; sourceTree = "<group>"; };
-		DC0000000000000000000402 /* SocialClipsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialClipsView.swift; sourceTree = "<group>"; };
-		DC0000000000000000000400 /* SocialClipsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialClipsModel.swift; sourceTree = "<group>"; };
 		DC0000000000000000000111 /* AppCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCommands.swift; sourceTree = "<group>"; };
 		DC0000000000000000000113 /* ProcessingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessingModel.swift; sourceTree = "<group>"; };
 		DC0000000000000000000117 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
 		DC0000000000000000000119 /* PlaybackState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackState.swift; sourceTree = "<group>"; };
 		DC0000000000000000000301 /* dechaff-mcp */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "dechaff-mcp"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DC0000000000000000000400 /* SocialClipsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialClipsModel.swift; sourceTree = "<group>"; };
+		DC0000000000000000000402 /* SocialClipsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialClipsView.swift; sourceTree = "<group>"; };
+		DC0000000000000000000404 /* ClipPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipPickerSheet.swift; sourceTree = "<group>"; };
+		DC0000000000000000000406 /* LampstandModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LampstandModel.swift; sourceTree = "<group>"; };
+		DC0000000000000000000408 /* LampstandView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LampstandView.swift; sourceTree = "<group>"; };
+		DC000000000000000000040A /* DescriptionSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DescriptionSection.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -123,18 +129,11 @@
 			);
 			target = 50AE961A2F875395006663EF /* DeChaffShareExtension */;
 		};
-		DC0000000000000000000303 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = DC0000000000000000000300 /* dechaff-mcp */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		50AE961C2F875396006663EF /* DeChaffShareExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (50AE96362F875681006663EF /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = DeChaffShareExtension; sourceTree = "<group>"; };
-		DC0000000000000000000302 /* dechaff-mcp */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (DC0000000000000000000303 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); name = "dechaff-mcp"; path = "DeChaffKit/Sources/dechaff-mcp"; sourceTree = "<group>"; };
+		DC0000000000000000000302 /* dechaff-mcp */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); name = "dechaff-mcp"; path = "DeChaffKit/Sources/dechaff-mcp"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -207,6 +206,9 @@
 				DC0000000000000000000404 /* ClipPickerSheet.swift */,
 				DC0000000000000000000402 /* SocialClipsView.swift */,
 				DC0000000000000000000400 /* SocialClipsModel.swift */,
+				DC0000000000000000000406 /* LampstandModel.swift */,
+				DC0000000000000000000408 /* LampstandView.swift */,
+				DC000000000000000000040A /* DescriptionSection.swift */,
 				DC0000000000000000000111 /* AppCommands.swift */,
 				DC0000000000000000000113 /* ProcessingModel.swift */,
 				DC0000000000000000000117 /* WaveformView.swift */,
@@ -412,6 +414,9 @@
 				DC0000000000000000000405 /* ClipPickerSheet.swift in Sources */,
 				DC0000000000000000000403 /* SocialClipsView.swift in Sources */,
 				DC0000000000000000000401 /* SocialClipsModel.swift in Sources */,
+				DC0000000000000000000407 /* LampstandModel.swift in Sources */,
+				DC0000000000000000000409 /* LampstandView.swift in Sources */,
+				DC000000000000000000040B /* DescriptionSection.swift in Sources */,
 				DC0000000000000000000112 /* AppCommands.swift in Sources */,
 				DC0000000000000000000114 /* ProcessingModel.swift in Sources */,
 				DC0000000000000000000118 /* WaveformView.swift in Sources */,

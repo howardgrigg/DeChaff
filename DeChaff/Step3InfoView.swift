@@ -22,6 +22,11 @@ extension ContentView {
                         DatePicker("Date", selection: $model.tagDate, displayedComponents: .date)
                             .datePickerStyle(.compact).labelsHidden().frame(alignment: .leading)
                     }
+                    LampstandInfoCard(model: model, lookup: lampstandInfo) { jpeg in
+                        let old = model.tagArtwork
+                        model.tagArtwork = jpeg
+                        registerArtworkUndo(oldArtwork: old)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }

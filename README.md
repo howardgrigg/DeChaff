@@ -22,6 +22,7 @@ Built for the AV team at [City On a Hill](https://www.cityonahill.co.nz).
 - **AI metadata extraction** — automatically parses YouTube video titles into sermon title, Bible reading, preacher, and series fields using on-device Apple Intelligence (FoundationModels); falls back to Claude API or regex parsing if unavailable; runs concurrently with audio download so fields are pre-filled by the time you reach the Info step
 - **AI Assistant** — optionally sends the transcript to the Claude API after processing to generate a podcast episode title, description, and key themes; response appears on the done screen with Retry and Copy buttons
 - **Social Clips** — optional extra step on the done screen: Claude picks short moments from the sermon, you review them (theme, colours, listen), and DeChaff renders each as a 1080×1920 portrait video with subtitles in your church's template (frame overlay, outro, font). The service video is downloaded from YouTube automatically; each clip's audio gets the same cleanup as the episode
+- **Publish to Lampstand** — on the done screen, send the episode to the church's Lampstand for the website and podcast: the MP3 with its date, title, passage, series, preacher, YouTube link and summary (from the AI Assistant's website copy), its chapters, and the transcript (one segment a sentence, on the episode's timeline). DeChaff checks its details against Lampstand's plan for that Sunday first. Connect once in Settings → Lampstand (browser sign-in, PKCE, answered on a one-off 127.0.0.1 port so it reaches the copy of DeChaff that asked); the key is kept in the Keychain
 - **Customisable templates** — configure the YouTube title format your church uses so AI extraction works correctly; customise the output filename format with your own field order and separators
 - **Voice isolation** — Apple's built-in `AUSoundIsolation` engine removes background noise, room reverb, and crowd sounds
 - **Dynamic compression** — evens out volume differences between quiet and loud passages
@@ -66,6 +67,7 @@ Saved to the same folder as the original file, or to `~/Downloads` when the sour
 | **General** | YouTube channel URL/handle, number of videos to show, yt-dlp status and updates, Apple Intelligence availability |
 | **AI Assistant** | Enable/disable Claude API assistant, API key, Claude model selection, customisable prompt template |
 | **Social Clips** | Offer social clips after processing, how many to suggest, the template's frame overlay, outro animation and caption font, and the 35 mood colour pairings |
+| **Lampstand** | Lampstand's address, and connecting this Mac (sign in in the browser; Disconnect to stop) |
 | **Templates** | YouTube title format (teach DeChaff your church's naming convention), output filename format |
 | **MCP** | Connect the built-in MCP server to Claude Desktop in one click, or copy the Claude Code command; optionally use a server built from source |
 

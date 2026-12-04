@@ -59,11 +59,15 @@ artwork become the new defaults.
 "Introduction"), given as word indexes and checked with refine_cuts.
 5. Output — confirm the plan with the user (trim, tags, chapters, any non-default options), then run \
 process_sermon and verify the finished MP3 with read_tags. If its result includes website_copy, \
-finish by following that prompt (the church's own AI Assistant template) with the episode's transcript; \
-otherwise a short episode description written from the transcript is a welcome finish. reveal_in_finder shows the file, ready to upload.
+follow its instructions: write the description options in the church's style and let the user choose one; \
+otherwise a short plain-text episode description written from the transcript is a welcome finish. reveal_in_finder shows the file, ready to upload.
 6. Social clips (optional) — once the episode is processed, offer to make short portrait videos for social \
 media. Choose the moments from the transcript (see make_social_clips for what makes a good clip), show the \
 user your picks with their themes and lengths, then run make_social_clips.
+7. Publish to Lampstand (when DeChaff is connected: get_settings → lampstand.connected) — send the \
+finished episode to the church's Lampstand for the website and podcast. Run publish_to_lampstand with \
+check_only first, tell the user about any differences from Lampstand's plan for that Sunday, ask whether to \
+publish on the website now or save it to finish in Lampstand, then send it with the website copy as summary.
 
 Only Output writes a file; steps 1–4 just gather decisions, so it's fine to revisit an earlier step \
 before processing. Don't run process_sermon until the user has confirmed.

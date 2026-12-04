@@ -70,7 +70,14 @@ class ProcessingModel: ObservableObject {
     @AppStorage("dechaff.ai.model") var aiModel = ClaudeModel.defaultID
     @AppStorage("dechaff.titleFormat") var titleFormat = defaultTitleFormat
     @AppStorage("dechaff.filenameTemplate") var filenameTemplate = defaultFilenameTemplate
-    @Published var aiAssistantResponse = ""
+    @AppStorage("dechaff.ai.count") var descriptionCount = 3
+    /// The description options Claude wrote, best first; the user picks one and may edit it.
+    @Published var descriptions: [String] = []
+    @Published var chosenDescription = 0
+    /// The description in use: the chosen option, as edited.
+    var episodeDescription: String {
+        descriptions.indices.contains(chosenDescription) ? descriptions[chosenDescription] : ""
+    }
     @Published var isAIAssistantLoading = false
     @Published var aiAssistantError: String? = nil
     private var aiAssistantTask: Task<Void, Never>?
@@ -312,7 +319,7 @@ class ProcessingModel: ObservableObject {
         trimTranscriptionTask?.cancel()
         trimWords = []; trimTranscriptError = nil; isTrimTranscribing = false; trimTranscriptProgress = 0
         aiAssistantTask?.cancel()
-        aiAssistantResponse = ""; aiAssistantError = nil; isAIAssistantLoading = false
+        descriptions = []; chosenDescription = 0; aiAssistantError = nil; isAIAssistantLoading = false
 
         Task.detached(priority: .userInitiated) { [weak self] in
             guard let self else { return }
@@ -397,7 +404,8 @@ class ProcessingModel: ObservableObject {
 
         let request = EpisodeRequest(
             inputURL: url, outputURL: URL(fileURLWithPath: outputPath),
-            options: options, metadata: tags.id3, chapters: chapters
+            options: options, metadata: tags.id3, chapters: chapters,
+            sermon: outputFormat == .mp3 ? tags : nil
         )
         let processor = EpisodeProcessor()
         activeProcessor = processor
@@ -607,22 +615,13 @@ extension ProcessingModel {
             return
         }
         aiAssistantTask?.cancel()
-        aiAssistantResponse = ""; aiAssistantError = nil; isAIAssistantLoading = true
+        aiAssistantError = nil; isAIAssistantLoading = true
 
         // Duration prefers the measured output; before processing finishes, the kept
         // audio length is the closest available figure.
         let durationSeconds = outputDurationSeconds > 0 ? outputDurationSeconds : keptDurationSeconds
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "dd/MM/yyyy"
-
-        let systemPrompt = aiAssistantPrompt
-            .replacingOccurrences(of: "{title}", with: tagSermonTitle)
-            .replacingOccurrences(of: "{preacher}", with: tagPreacher)
-            .replacingOccurrences(of: "{series}", with: tagSeries)
-            .replacingOccurrences(of: "{reading}", with: tagBibleReading)
-            .replacingOccurrences(of: "{date}", with: dateFormatter.string(from: tagDate))
-            .replacingOccurrences(of: "{year}", with: tags.year)
-            .replacingOccurrences(of: "{duration}", with: formatPlaybackTime(durationSeconds))
+        let guidance = EpisodeDescriptions.fill(aiAssistantPrompt, tags: tags, durationSeconds: durationSeconds)
+        let systemPrompt = EpisodeDescriptions.systemPrompt(guidance: guidance, count: max(1, descriptionCount))
         let transcript = transcriptText
 
         aiAssistantTask = Task {
@@ -630,7 +629,10 @@ extension ProcessingModel {
                 let response = try await ClaudeAPIClient.sendMessage(
                     apiKey: apiKey, model: self.aiModel, systemPrompt: systemPrompt, transcript: transcript
                 )
-                self.aiAssistantResponse = response
+                let options = EpisodeDescriptions.parse(response)
+                guard !options.isEmpty else { throw ClaudeAPIError.unexpectedResponse }
+                self.descriptions = options
+                self.chosenDescription = 0
             } catch {
                 self.aiAssistantError = error.localizedDescription
             }

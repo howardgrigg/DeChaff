@@ -12,7 +12,7 @@ struct DeChaffTools: Sendable {
     var all: [MCPTool] {
         [getSettings, getArtwork, listChannelVideos, downloadAudio, analyzeAudio, transcribe, getTranscript,
          searchTranscript, refineCuts, previewCut, openInDeChaff, getDeChaffPlan, processSermon, readTags,
-         writeTags, makeSocialClips, listEpisodes, revealInFinder, updateSettings, updateYtDlp, getJob, cancelJob]
+         writeTags, makeSocialClips, publishToLampstand, listEpisodes, revealInFinder, updateSettings, updateYtDlp, getJob, cancelJob]
     }
 
     private static let readOnly: JSONValue = ["readOnlyHint": true, "openWorldHint": false]
@@ -485,7 +485,8 @@ struct DeChaffTools: Sendable {
             }
 
             let request = EpisodeRequest(inputURL: url, outputURL: URL(fileURLWithPath: outputPath),
-                                         options: options, metadata: tags.id3, chapters: chapters)
+                                         options: options, metadata: tags.id3, chapters: chapters,
+                                         sermon: format == .mp3 ? tags : nil)
             let finalTags = tags, finalWarnings = warnings
             let trimReport: JSONValue = [
                 "start": timeJSON(trimIn), "end": timeJSON(trimOut), "kept": .string(formatTime(keptDuration(keptRanges(trimIn: trimIn, trimOut: trimOut,
@@ -551,6 +552,10 @@ struct DeChaffTools: Sendable {
                             : "Test render (WAV or no title) — DeChaff's saved defaults were left unchanged.",
                         "log": .array(job.log.suffix(15).map { .string($0) }),
                     ]
+                    if format == .mp3, LampstandAccount.baseURL(settings.defaults) != nil && LampstandAccount.hasToken {
+                        o["lampstand"] = .string("DeChaff is connected to Lampstand. Once the user has seen the episode (and the "
+                            + "website copy, if any), offer to publish it with publish_to_lampstand.")
+                    }
                     if let template = settings.aiAssistantPrompt {
                         o["website_copy"] = websiteCopyJSON(template: template, tags: finalTags,
                                                             trimIn: options.trimInSeconds, trimOut: options.trimOutSeconds,
@@ -1149,25 +1154,20 @@ private func planJSON(_ plan: EpisodePlan) -> [String: JSONValue] {
 /// them, for the assistant to follow with the sermon transcript as its input.
 private func websiteCopyJSON(template: String, tags: SermonTags, trimIn: Double, trimOut: Double,
                              outputSeconds: Double?) -> JSONValue {
-    let dateFormatter = DateFormatter()
-    dateFormatter.dateFormat = "dd/MM/yyyy"
     let duration = outputSeconds ?? (trimOut - trimIn)
-    let h = Int(duration) / 3600, m = (Int(duration) % 3600) / 60, sec = Int(duration) % 60
-    let prompt = template
-        .replacingOccurrences(of: "{title}", with: tags.title)
-        .replacingOccurrences(of: "{preacher}", with: tags.preacher)
-        .replacingOccurrences(of: "{series}", with: tags.series)
-        .replacingOccurrences(of: "{reading}", with: tags.reading)
-        .replacingOccurrences(of: "{date}", with: dateFormatter.string(from: tags.date))
-        .replacingOccurrences(of: "{year}", with: tags.year)
-        .replacingOccurrences(of: "{duration}", with: h > 0 ? String(format: "%d:%02d:%02d", h, m, sec)
-                                                            : String(format: "%d:%02d", m, sec))
+    let count = (AppSettings().defaults.object(forKey: "dechaff.ai.count") as? Int) ?? 3
+    let guidance = EpisodeDescriptions.fill(template, tags: tags, durationSeconds: duration)
     return [
-        "instructions": .string("Finish by following this prompt from DeChaff's AI Assistant settings exactly. Its input is "
-            + "the transcript of the episode — read all of it with get_transcript from \(formatTime(trimIn)) to "
-            + "\(formatTime(trimOut)), continuing where it says it was truncated. Give the user the result "
-            + "verbatim, in the format the prompt asks for, with nothing added before or after it."),
-        "prompt": .string(prompt),
+        "instructions": .string("Finish by writing \(count) episode description options from the transcript — read "
+            + "all of it with get_transcript from \(formatTime(trimIn)) to \(formatTime(trimOut)), continuing where it "
+            + "says it was truncated. Follow the church's guidance below for tone, length and content, but ignore any "
+            + "output format, HTML or labels it describes. Each option is one plain-text paragraph (about 40–60 words "
+            + "unless the guidance says otherwise, never over 80) whose first sentence stands on its own. Show them "
+            + "numbered and ask the user which to use. The chosen one is the summary for publish_to_lampstand. If the "
+            + "user wants the Squarespace copy, give squarespace_block with [description] replaced by the chosen one."),
+        "guidance": .string(guidance),
+        "squarespace_block": .string(EpisodeDescriptions.squarespaceBlock(tags: tags, description: "[description]",
+                                                                          durationSeconds: duration)),
     ]
 }
 

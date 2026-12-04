@@ -98,6 +98,10 @@ struct AppSettings {
                 "makeup_gain_db": .number(compressorMakeupGain),
             ],
             "social_clips": DeChaffTools.socialClipsJSON,
+            "lampstand": [
+                "url": JSONValue(LampstandAccount.baseURL(defaults)?.absoluteString),
+                "connected": .bool(LampstandAccount.baseURL(defaults) != nil && LampstandAccount.hasToken),
+            ],
             "tools": [
                 "lame": JSONValue(lamePath),
                 "yt_dlp": JSONValue(YtDlpPaths.installedBinary?.path),

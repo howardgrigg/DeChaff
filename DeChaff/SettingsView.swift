@@ -25,6 +25,9 @@ struct SettingsView: View {
             SocialClipsSettingsView()
                 .tabItem { Label("Social Clips", systemImage: "film.stack") }
                 .tag(5)
+            LampstandSettingsView()
+                .tabItem { Label("Lampstand", systemImage: "building.columns") }
+                .tag(6)
             MCPSettingsView()
                 .tabItem { Label("MCP", systemImage: "point.3.connected.trianglepath.dotted") }
                 .tag(4)
@@ -482,6 +485,7 @@ struct AIAssistantSettingsView: View {
     @AppStorage("dechaff.ai.enabled") private var aiEnabled = false
     @AppStorage("dechaff.ai.prompt") private var promptTemplate = Self.defaultPrompt
     @AppStorage("dechaff.ai.model") private var storedModel = ClaudeModel.defaultID
+    @AppStorage("dechaff.ai.count") private var descriptionCount = 3
 
     @State private var apiKeyInput = ""
     @State private var hasStoredKey = false
@@ -489,14 +493,16 @@ struct AIAssistantSettingsView: View {
     @State private var customModelInput = ""  // text field content when custom is selected
 
     static let defaultPrompt = """
-        You are a helpful church media assistant. Given the following sermon transcript, please suggest:
-        1. A short podcast episode title (not the same as the sermon title)
-        2. A 2-3 sentence podcast episode description
-        3. 3-5 key themes or takeaways
+        Write episode descriptions for our church's sermon podcast and website, from the transcript \
+        of the Bible reading and sermon.
 
         Sermon: "{title}" by {preacher}
         Series: {series}
         Bible Reading: {reading}
+
+        Each description should be about 40–50 words, conversational, and focused on the Bible \
+        passage, using only ideas and applications the sermon itself makes. Talk about the sermon \
+        ("this message explores…") rather than addressing the listener.
         """
 
     var body: some View {
@@ -506,7 +512,7 @@ struct AIAssistantSettingsView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Enable AI Assistant").font(.subheadline)
-                            Text("Send transcript to Claude API after processing")
+                            Text("After processing, Claude writes episode descriptions from the transcript for you to choose from")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -606,10 +612,26 @@ struct AIAssistantSettingsView: View {
                         }
                     }
 
+                    settingsGroup("Descriptions") {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Options to write").font(.subheadline)
+                                Text("Shown as choices on the finished screen").font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Stepper("\(descriptionCount)", value: $descriptionCount, in: 1...6)
+                                .accessibilityLabel("Description options to write")
+                                .accessibilityValue("\(descriptionCount)")
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                    }
+
                     settingsGroup("Prompt Template") {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("The transcript is sent as the user message. This template becomes the system prompt.")
+                            Text("Your guidance for the descriptions: tone, length, what to focus on. The transcript is sent with it. DeChaff asks for the options itself and builds the Squarespace block (Copy for Squarespace), so any output format written here is ignored.")
                                 .font(.caption).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                             TextEditor(text: $promptTemplate)
                                 .font(.system(.subheadline, design: .monospaced))
                                 .frame(minHeight: 120, maxHeight: 200)

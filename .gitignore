@@ -16,3 +16,6 @@ build/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Church branding for social clips — shared with the team directly, not published
+ClipTemplate/

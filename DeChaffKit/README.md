@@ -74,6 +74,7 @@ Point Claude at it with **Settings → MCP → Advanced → Choose…**. A serve
 | `process_sermon` | Trims, cuts, cleans, encodes, tags and adds chapters, producing the episode (or exactly the app's plan, with `from_plan`) |
 | `read_tags` / `write_tags` | Checks or fixes a finished MP3's tags and chapters without re-encoding |
 | `make_social_clips` | Optional last step: renders portrait social-media clips (1080×1920 MP4, subtitled, in the church's template from Settings → Social Clips) from passages the assistant picks |
+| `publish_to_lampstand` | Last step: sends the processed MP3 to Lampstand with its details, chapters and transcript (on the episode's timeline). `check_only` compares with Lampstand's plan for that Sunday and checks the series first. Needs DeChaff connected in Settings → Lampstand |
 | `list_episodes` | Recent finished episodes with their tags and chapters, to match last week's style |
 | `reveal_in_finder` | Shows a file in Finder |
 | `update_settings` | Changes DeChaff's saved settings, including the church's instructions and default artwork |

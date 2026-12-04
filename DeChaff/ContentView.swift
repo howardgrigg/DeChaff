@@ -10,6 +10,9 @@ struct ContentView: View {
     @EnvironmentObject var ytManager: YtDlpManager
     @StateObject var youtube = YouTubeViewModel()
     @StateObject var socialClips = SocialClipsModel()
+    @StateObject var lampstand = LampstandPublisher()
+    @StateObject var lampstandInfo = LampstandInfoLookup()
+    @ObservedObject var lampstandConnection = LampstandConnection.shared
     @State var currentStep = 0
     @State var isTargeted = false
     @State var isArtworkTargeted = false
@@ -430,63 +433,14 @@ struct ContentView: View {
 
                 if model.aiAssistantEnabled {
                     Divider().padding(.horizontal, 36)
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(alignment: .center) {
-                            Text("AI Assistant").font(.headline)
-                            Spacer()
-                            if !model.aiAssistantResponse.isEmpty && model.aiAssistantError == nil {
-                                HStack(spacing: 4) {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .foregroundStyle(.green).font(.caption)
-                                    Text("Done").font(.caption).foregroundStyle(.secondary)
-                                }
-                            } else if model.isAIAssistantLoading {
-                                HStack(spacing: 6) {
-                                    ProgressView().scaleEffect(0.65)
-                                    Text("Thinking…").font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                            if !model.aiAssistantResponse.isEmpty {
-                                Button {
-                                    NSPasteboard.general.clearContents()
-                                    NSPasteboard.general.setString(model.aiAssistantResponse, forType: .string)
-                                } label: { Label("Copy", systemImage: "doc.on.doc") }
-                                .buttonStyle(.bordered).controlSize(.small)
-                            }
-                            if !model.isAIAssistantLoading {
-                                Button {
-                                    model.startAIAssistant()
-                                } label: { Label("Retry", systemImage: "arrow.clockwise") }
-                                .buttonStyle(.bordered).controlSize(.small)
-                                .disabled(model.transcriptText.isEmpty)
-                            }
-                        }
-                        if let error = model.aiAssistantError {
-                            Text(error).font(.subheadline).foregroundStyle(.red)
-                        } else if model.aiAssistantResponse.isEmpty {
-                            if model.isAIAssistantLoading {
-                                Text("Sending transcript to Claude…")
-                                    .font(.subheadline).foregroundStyle(.secondary)
-                            } else if model.transcriptText.isEmpty {
-                                Text("Waiting for transcript…")
-                                    .font(.subheadline).foregroundStyle(.secondary)
-                            } else {
-                                Text("Click Retry to send transcript to Claude.")
-                                    .font(.subheadline).foregroundStyle(.secondary)
-                            }
-                        } else {
-                            ScrollView {
-                                Text(model.aiAssistantResponse)
-                                    .textSelection(.enabled).font(.subheadline)
-                                    .frame(maxWidth: .infinity, alignment: .leading).padding(12)
-                            }
-                            .frame(maxHeight: 300)
-                            .background(Color(NSColor.textBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
-                            .overlay(RoundedRectangle(cornerRadius: 8)
-                                .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1))
-                        }
-                    }
-                    .padding(.horizontal, 36)
+                    DescriptionSection(model: model)
+                        .padding(.horizontal, 36)
+                }
+
+                if lampstandConnection.isSetUp && model.outputFormat == .mp3 {
+                    Divider().padding(.horizontal, 36)
+                    LampstandSection(model: model, publisher: lampstand)
+                        .padding(.horizontal, 36)
                 }
 
                 if socialClips.enabled {
