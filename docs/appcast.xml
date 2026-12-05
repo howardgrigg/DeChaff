@@ -7,6 +7,19 @@
     <language>en</language>
 
     <item>
+      <title>Version 1.5</title>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <sparkle:version>16</sparkle:version>
+      <sparkle:shortVersionString>1.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/howardgrigg/DeChaff/releases/tag/v1.5</sparkle:releaseNotesLink>
+      <enclosure
+        url="https://github.com/howardgrigg/DeChaff/releases/download/v1.5/DeChaff.zip"
+        sparkle:edSignature="K/nk0AfBtms7vGxvlvIMNoKRaWHyDAUIQdg6oDbixLDc/Gpck0d6AouBQNaBk89P/R1OwZxnvMQXsK9NU/muAA=="
+        length="9068349"
+        type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 1.4</title>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <sparkle:version>15</sparkle:version>
