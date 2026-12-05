@@ -12,7 +12,7 @@ struct DeChaffTools: Sendable {
     var all: [MCPTool] {
         [getSettings, getArtwork, listChannelVideos, downloadAudio, analyzeAudio, transcribe, getTranscript,
          searchTranscript, refineCuts, previewCut, openInDeChaff, getDeChaffPlan, processSermon, readTags,
-         writeTags, makeSocialClips, publishToLampstand, listEpisodes, revealInFinder, updateSettings, updateYtDlp, getJob, cancelJob]
+         writeTags, makeSocialClips, publishToLampstand, transcribeBackCatalogue, listEpisodes, revealInFinder, updateSettings, updateYtDlp, getJob, cancelJob]
     }
 
     private static let readOnly: JSONValue = ["readOnlyHint": true, "openWorldHint": false]

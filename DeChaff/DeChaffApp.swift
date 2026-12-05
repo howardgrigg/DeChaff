@@ -52,6 +52,12 @@ struct DeChaffApp: App {
             }
         }
 
+        Window("Transcribe Past Sermons", id: "back-catalogue") {
+            BackCatalogueView()
+        }
+        .windowResizability(.contentMinSize)
+        .defaultSize(width: 560, height: 460)
+
         Settings {
             SettingsView()
                 .environmentObject(ytManager)
@@ -62,11 +68,21 @@ struct DeChaffApp: App {
 class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         // Closing the window mid-run must not kill the encode
-        MainActor.assumeIsolated { !ProcessingModel.isAnyProcessing }
+        MainActor.assumeIsolated { !ProcessingModel.isAnyProcessing && !BackCatalogueModel.shared.isRunning }
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         let processing = MainActor.assumeIsolated { ProcessingModel.isAnyProcessing }
+        let transcribing = MainActor.assumeIsolated { BackCatalogueModel.shared.isRunning }
+        if transcribing && !processing {
+            let alert = NSAlert()
+            alert.messageText = "Transcribing past sermons"
+            alert.informativeText = "DeChaff is transcribing past sermons for Lampstand. If you quit, the sermon it's on is "
+                + "started again next time; the ones already sent are kept."
+            alert.addButton(withTitle: "Keep Going")
+            alert.addButton(withTitle: "Quit Anyway")
+            return alert.runModal() == .alertFirstButtonReturn ? .terminateCancel : .terminateNow
+        }
         guard processing else { return .terminateNow }
         let alert = NSAlert()
         alert.messageText = "Processing in progress"

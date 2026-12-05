@@ -63,6 +63,7 @@ struct DechaffCommands: Commands {
     @FocusedValue(\.appActions) var actions
     @FocusedValue(\.windowUndoManager) var windowUndoManager
     @FocusedValue(\.isTextInputFocused) var isTextInputFocused
+    @Environment(\.openWindow) private var openWindow
 
     /// Single-key shortcuts must be inert while the user is typing in a text field.
     private var textEditing: Bool { isTextInputFocused == true }
@@ -74,6 +75,10 @@ struct DechaffCommands: Commands {
                 actions?.openFile()
             }
             .keyboardShortcut("o", modifiers: .command)
+            Divider()
+            Button("Transcribe Past Sermons for Lampstand…") {
+                openWindow(id: "back-catalogue")
+            }
         }
 
         // Playback menu (JKL shuttle control)

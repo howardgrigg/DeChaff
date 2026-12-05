@@ -42,6 +42,7 @@
 		DC0000000000000000000407 /* LampstandModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000406 /* LampstandModel.swift */; };
 		DC0000000000000000000409 /* LampstandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000408 /* LampstandView.swift */; };
 		DC000000000000000000040B /* DescriptionSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC000000000000000000040A /* DescriptionSection.swift */; };
+		DC000000000000000000040D /* BackCatalogueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC000000000000000000040C /* BackCatalogueView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -119,6 +120,7 @@
 		DC0000000000000000000406 /* LampstandModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LampstandModel.swift; sourceTree = "<group>"; };
 		DC0000000000000000000408 /* LampstandView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LampstandView.swift; sourceTree = "<group>"; };
 		DC000000000000000000040A /* DescriptionSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DescriptionSection.swift; sourceTree = "<group>"; };
+		DC000000000000000000040C /* BackCatalogueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackCatalogueView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -209,6 +211,7 @@
 				DC0000000000000000000406 /* LampstandModel.swift */,
 				DC0000000000000000000408 /* LampstandView.swift */,
 				DC000000000000000000040A /* DescriptionSection.swift */,
+				DC000000000000000000040C /* BackCatalogueView.swift */,
 				DC0000000000000000000111 /* AppCommands.swift */,
 				DC0000000000000000000113 /* ProcessingModel.swift */,
 				DC0000000000000000000117 /* WaveformView.swift */,
@@ -417,6 +420,7 @@
 				DC0000000000000000000407 /* LampstandModel.swift in Sources */,
 				DC0000000000000000000409 /* LampstandView.swift in Sources */,
 				DC000000000000000000040B /* DescriptionSection.swift in Sources */,
+				DC000000000000000000040D /* BackCatalogueView.swift in Sources */,
 				DC0000000000000000000112 /* AppCommands.swift in Sources */,
 				DC0000000000000000000114 /* ProcessingModel.swift in Sources */,
 				DC0000000000000000000118 /* WaveformView.swift in Sources */,
